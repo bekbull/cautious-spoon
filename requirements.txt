@@ -1,0 +1,42 @@
+# Core cryptographic libraries
+cryptography==41.0.7
+argon2-cffi==23.1.0
+pyotp==2.9.0
+
+# QR Code generation
+qrcode[pil]==7.4.2
+pillow==10.1.0
+
+# Web framework (optional)
+flask==3.0.0
+
+# Database
+sqlalchemy==2.0.23
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# Code quality
+pylint==3.0.3
+black==23.12.1
+mypy==1.7.1
+flake8==6.1.0
+
+# Security scanning
+bandit==1.7.5
+safety==2.3.5
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
+
+# Utilities
+python-dotenv==1.0.0
+click==8.1.7
+colorama==0.4.6
+tabulate==0.9.0
+
+# Development
+ipython==8.18.1
