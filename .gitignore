@@ -168,3 +168,4 @@ totp_*.png
 private_keys/
 passwords.txt
 secrets/
+cryptovault.egg-info/
