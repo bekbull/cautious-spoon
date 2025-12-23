@@ -1,0 +1,282 @@
+CryptoVault Project Structure
+=============================
+
+cryptovault/
+├── README.md                       # Main project documentation
+├── LICENSE                         # MIT License
+├── .gitignore                      # Git ignore rules
+├── requirements.txt                # Python dependencies
+├── setup.py                        # Package installation script
+├── demo.py                         # Demo application
+│
+├── cryptovault/                    # Main package
+│   ├── __init__.py
+│   │
+│   ├── auth/                       # Authentication Module
+│   │   ├── __init__.py
+│   │   ├── password_hash.py        # Argon2id/bcrypt implementation
+│   │   ├── totp.py                 # TOTP (Time-based OTP)
+│   │   ├── mfa.py                  # Multi-factor authentication
+│   │   ├── session.py              # Session management
+│   │   └── demo.py                 # Auth module demo
+│   │
+│   ├── messaging/                  # Secure Messaging Module
+│   │   ├── __init__.py
+│   │   ├── key_exchange.py         # ECDH key exchange
+│   │   ├── encryption.py           # AES-256-GCM encryption
+│   │   ├── signature.py            # ECDSA digital signatures
+│   │   └── demo.py                 # Messaging module demo
+│   │
+│   ├── encryption/                 # File Encryption Module
+│   │   ├── __init__.py
+│   │   ├── file_crypto.py          # File encryption/decryption
+│   │   ├── key_derivation.py       # PBKDF2 key derivation
+│   │   ├── integrity.py            # HMAC integrity verification
+│   │   └── demo.py                 # Encryption module demo
+│   │
+│   ├── blockchain/                 # Blockchain Audit Module
+│   │   ├── __init__.py
+│   │   ├── block.py                # Block structure
+│   │   ├── chain.py                # Blockchain implementation
+│   │   ├── merkle.py               # Merkle tree & proofs
+│   │   ├── consensus.py            # Proof-of-work consensus
+│   │   └── demo.py                 # Blockchain module demo
+│   │
+│   └── utils/                      # Utility Functions
+│       ├── __init__.py
+│       ├── crypto_utils.py         # Cryptographic utilities
+│       ├── logging.py              # Secure logging
+│       ├── validators.py           # Input validation
+│       └── constants.py            # Constants & configuration
+│
+├── tests/                          # Test Suite
+│   ├── __init__.py
+│   ├── conftest.py                 # Pytest configuration
+│   │
+│   ├── test_auth/
+│   │   ├── __init__.py
+│   │   ├── test_password_hash.py
+│   │   ├── test_totp.py
+│   │   ├── test_mfa.py
+│   │   └── test_session.py
+│   │
+│   ├── test_messaging/
+│   │   ├── __init__.py
+│   │   ├── test_key_exchange.py
+│   │   ├── test_encryption.py
+│   │   └── test_signature.py
+│   │
+│   ├── test_encryption/
+│   │   ├── __init__.py
+│   │   ├── test_file_crypto.py
+│   │   ├── test_key_derivation.py
+│   │   └── test_integrity.py
+│   │
+│   ├── test_blockchain/
+│   │   ├── __init__.py
+│   │   ├── test_block.py
+│   │   ├── test_chain.py
+│   │   ├── test_merkle.py
+│   │   └── test_consensus.py
+│   │
+│   └── test_integration/
+│       ├── __init__.py
+│       ├── test_end_to_end.py
+│       └── test_performance.py
+│
+├── docs/                           # Documentation
+│   ├── README.md                   # Documentation index
+│   ├── architecture.md             # System architecture
+│   ├── security_analysis.md        # Security analysis
+│   ├── user_guide.md               # User guide
+│   ├── api_reference.md            # API documentation
+│   ├── contributing.md             # Contribution guidelines
+│   └── images/                     # Documentation images
+│       ├── architecture.png
+│       ├── data_flow.png
+│       └── merkle_tree.png
+│
+├── examples/                       # Example Scripts
+│   ├── basic_auth.py              # Basic authentication
+│   ├── send_message.py            # Send encrypted message
+│   ├── encrypt_file.py            # Encrypt a file
+│   ├── blockchain_audit.py        # Blockchain operations
+│   └── full_workflow.py           # Complete workflow
+│
+├── scripts/                        # Utility Scripts
+│   ├── setup_dev.sh               # Development setup
+│   ├── run_tests.sh               # Run all tests
+│   ├── generate_keys.py           # Generate test keys
+│   ├── migrate_db.py              # Database migration
+│   └── check_security.sh          # Security checks
+│
+├── config/                         # Configuration
+│   ├── default.yaml               # Default config
+│   ├── production.yaml            # Production config
+│   ├── development.yaml           # Development config
+│   └── test.yaml                  # Test config
+│
+├── data/                          # Data directory (not in git)
+│   ├── blockchain.json            # Blockchain data
+│   ├── users.db                   # User database
+│   ├── encrypted_files/           # Encrypted file storage
+│   └── logs/                      # Application logs
+│
+├── .github/                        # GitHub specific
+│   ├── workflows/
+│   │   ├── ci.yml                 # CI pipeline
+│   │   ├── security.yml           # Security scanning
+│   │   └── release.yml            # Release automation
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+│
+└── web/                           # Web Interface (Optional)
+    ├── static/
+    │   ├── css/
+    │   ├── js/
+    │   └── images/
+    ├── templates/
+    │   ├── index.html
+    │   ├── login.html
+    │   ├── dashboard.html
+    │   └── messages.html
+    └── app.py                     # Flask application
+
+
+File Descriptions:
+==================
+
+Core Files:
+-----------
+README.md               - Project overview, installation, usage
+LICENSE                 - MIT license
+requirements.txt        - Python dependencies
+setup.py                - Package installation configuration
+.gitignore              - Files to exclude from git
+
+Module Files:
+-------------
+password_hash.py        - Argon2id/bcrypt password hashing
+totp.py                 - TOTP implementation (RFC 6238)
+mfa.py                  - Multi-factor authentication logic
+session.py              - Session token management
+key_exchange.py         - ECDH key exchange (Curve25519)
+encryption.py           - AES-256-GCM encryption
+signature.py            - ECDSA digital signatures
+file_crypto.py          - File encryption/decryption
+key_derivation.py       - PBKDF2 key derivation
+integrity.py            - HMAC-SHA256 integrity checks
+block.py                - Blockchain block structure
+chain.py                - Blockchain implementation
+merkle.py               - Merkle tree & proof generation
+consensus.py            - Proof-of-work consensus
+
+Documentation:
+--------------
+architecture.md         - System design with diagrams
+security_analysis.md    - Threat model & mitigations
+user_guide.md           - How to use each module
+api_reference.md        - Complete API documentation
+contributing.md         - How to contribute
+
+Testing:
+--------
+test_*.py              - Unit tests for each module
+test_integration/      - Integration & end-to-end tests
+test_performance.py    - Performance benchmarks
+
+Examples:
+---------
+basic_auth.py          - User registration and login
+send_message.py        - Encrypted messaging example
+encrypt_file.py        - File encryption example
+blockchain_audit.py    - Blockchain operations
+full_workflow.py       - Complete system demo
+
+
+Key Technologies:
+================
+- Python 3.9+
+- cryptography library
+- argon2-cffi
+- pyotp
+- qrcode
+- SQLAlchemy
+- Flask (web interface)
+- pytest (testing)
+
+
+Security Features:
+==================
+✅ Argon2id password hashing (memory-hard)
+✅ TOTP-based 2FA (RFC 6238)
+✅ AES-256-GCM encryption (AEAD)
+✅ ECDH key exchange (Curve25519)
+✅ ECDSA signatures (secp256k1)
+✅ PBKDF2 key derivation (100k iterations)
+✅ HMAC-SHA256 integrity verification
+✅ Blockchain audit trail (immutable)
+✅ Constant-time comparisons
+✅ Secure random generation (CSPRNG)
+
+
+Development Workflow:
+=====================
+
+1. Clone Repository:
+   git clone https://github.com/YOUR_ORG/cryptovault.git
+   cd cryptovault
+
+2. Setup Environment:
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+
+3. Run Tests:
+   pytest tests/ -v
+
+4. Check Code Quality:
+   pylint cryptovault/
+   black cryptovault/
+   mypy cryptovault/
+
+5. Security Scan:
+   bandit -r cryptovault/
+   safety check
+
+6. Run Demo:
+   python demo.py
+
+7. Build Documentation:
+   cd docs/
+   sphinx-build -b html . _build/
+
+
+Team Members:
+=============
+- Bekarys (@Bekarys10) - Authentication & Security Lead
+- Aslan (@Asik062)     - Cryptography & Messaging Lead
+- Bekbol (@bekbull)    - Blockchain & Integration Lead
+
+
+Project Timeline (5 Days):
+===========================
+Day 1: Team setup, repo creation, core crypto library
+Day 2: Authentication + Messaging modules
+Day 3: File Encryption + Blockchain modules
+Day 4: Integration, testing, documentation
+Day 5: Final polish + Defense presentation
+
+
+License:
+========
+MIT License - See LICENSE file for details
+
+
+Support:
+========
+- Documentation: docs/
+- Issues: GitHub Issues
+- Email: team@cryptovault.dev
